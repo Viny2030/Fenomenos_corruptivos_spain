@@ -7590,3 +7590,50 @@
 06:15:54 [INFO]   Análisis completo: /home/runner/work/Fenomenos_corruptivos_spain/Fenomenos_corruptivos_spain/data/processed/analisis_completo.csv
 06:15:54 [INFO]   Informe:           /home/runner/work/Fenomenos_corruptivos_spain/Fenomenos_corruptivos_spain/reports/informe_ejecutivo.md
 06:15:54 [INFO] ════════════════════════════════════════════════════════════
+06:16:51 [INFO] ════════════════════════════════════════════════════════════
+06:16:51 [INFO] PIPELINE TRAZABILIDAD FONDOS AECID
+06:16:51 [INFO] Años: [2020, 2021, 2022, 2023, 2024]
+06:16:51 [INFO] ════════════════════════════════════════════════════════════
+06:16:51 [INFO] ── Descargando datos.aecid.es...
+06:16:51 [INFO] Scraper AECID iniciando...
+06:16:56 [INFO]   Lista de intervenciones: 60/60 registros (1 paginas)
+06:16:56 [INFO]   Guardado: /home/runner/work/Fenomenos_corruptivos_spain/Fenomenos_corruptivos_spain/data/raw/aecid_intervenciones.csv
+06:16:56 [INFO]    60 intervenciones → aecid_intervenciones.csv
+06:16:56 [INFO] ── Descargando BDNS (convocatorias + concesiones)...
+06:16:56 [INFO] Scraper BDNS (convocatorias) iniciando...
+06:17:09 [INFO]   BDNS convocatorias: 74
+06:17:09 [INFO] Scraper BDNS (concesiones) iniciando...
+06:21:55 [INFO]   BDNS concesiones: 1279 (761 institucionales / 518 personas físicas)
+06:21:55 [INFO]   Importes reales completados: 22/74 convocatorias
+06:21:55 [INFO]    74 convocatorias, 1279 concesiones → bdns_subvenciones.csv, bdns_concesiones.csv
+06:21:55 [INFO] ── Descargando PLACE / OCDS...
+06:21:55 [INFO] Scraper PLACE/AECID iniciando...
+06:21:55 [INFO]   Histórico previo cargado: 381 contratos AECID
+06:22:41 [INFO]   Página actual del feed: 1 contratos AECID nuevos
+06:22:41 [INFO]   Backfill histórico ya completo — solo se revisa la página actual del feed
+06:22:41 [INFO]   PLACE/AECID acumulado total: 382 contratos
+06:22:41 [INFO]   R2 detectado: 14 contratos con adjudicación directa/sin publicidad
+06:22:41 [INFO]    382 contratos → place_contratos.csv
+06:22:41 [INFO] ── Limpieza y normalización...
+06:22:41 [INFO]    60/60 registros limpios → intervenciones_clean.csv
+06:22:41 [INFO] ── Análisis de trazabilidad (7 eslabones)...
+06:22:41 [INFO]   Cruce AECID↔PLACE: 29/60 proyectos encontrados en PLACE (por país mencionado en el contrato, 27 países con al menos 1 contrato)
+06:22:41 [INFO]   Cruce AECID↔BDNS: 15/60 intervenciones con entidad identificada como beneficiaria en BDNS
+06:22:41 [INFO]    Score medio de trazabilidad: 60.9
+06:22:41 [INFO]    R1 (15 fondos): 63.7% del total
+06:22:41 [INFO]    R2 (31 fondos): 84.3% del total
+06:22:41 [INFO]    R3 (33 fondos): 95.1% del total
+06:22:41 [INFO]    → trazabilidad_por_fondo.csv
+06:22:41 [INFO] ── Indicadores de riesgo corruptivo...
+06:22:41 [INFO]   ICR global: 29.8 (HHI=0.3176, n=36 entidades)
+06:22:41 [INFO]   Scores calculados: 36 entidades
+06:22:41 [INFO]    Clasificación ROJO: 0 fondos | 0.0 M€
+06:22:41 [INFO]    → scores_riesgo.csv + analisis_completo.csv
+06:22:41 [INFO] ── Generando informe ejecutivo...
+06:22:41 [INFO]    → informe_ejecutivo.md
+06:22:41 [INFO] DB: DATABASE_URL no definida — se omite persistencia
+06:22:41 [INFO] ════════════════════════════════════════════════════════════
+06:22:41 [INFO] PIPELINE COMPLETADO
+06:22:41 [INFO]   Análisis completo: /home/runner/work/Fenomenos_corruptivos_spain/Fenomenos_corruptivos_spain/data/processed/analisis_completo.csv
+06:22:41 [INFO]   Informe:           /home/runner/work/Fenomenos_corruptivos_spain/Fenomenos_corruptivos_spain/reports/informe_ejecutivo.md
+06:22:41 [INFO] ════════════════════════════════════════════════════════════
