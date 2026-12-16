@@ -1,5 +1,5 @@
 # Informe Ejecutivo — Trazabilidad de Fondos AECID
-*Generado: 15/12/2026 00:34*
+*Generado: 16/12/2026 01:58*
 
 ---
 
@@ -56,7 +56,7 @@
 
 - **aecid**: 60 registros (`aecid_intervenciones.csv`)
 - **bdns**: 74 registros (`bdns_subvenciones.csv`)
-- **bdns_concesiones**: 1,341 registros (`bdns_concesiones.csv`)
+- **bdns_concesiones**: 1,343 registros (`bdns_concesiones.csv`)
 - **place**: 382 registros (`place_contratos.csv`)
 - **ltaibg**: 0 registros (`ltaibg_respuestas.csv`)
 
