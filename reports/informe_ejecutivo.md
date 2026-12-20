@@ -1,5 +1,5 @@
 # Informe Ejecutivo — Trazabilidad de Fondos AECID
-*Generado: 19/12/2026 11:34*
+*Generado: 20/12/2026 11:46*
 
 ---
 
