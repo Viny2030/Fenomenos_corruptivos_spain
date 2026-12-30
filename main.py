@@ -6,6 +6,7 @@ Ph.D. Monteverde — Algoritmos contra la Corrupción
 from dotenv import load_dotenv
 load_dotenv()
 
+import textwrap
 import glob
 import os
 import sys
@@ -539,7 +540,7 @@ def grafo(top: int = Query(30, ge=5, le=200, description="Cantidad de entidades 
         color = CLASIF_COLOR.get(clasif_top, "#7eb8f7")
         nodes.append({
             "id": ent_id,
-            "label": ent[:34],
+            "label": textwrap.fill(ent, 26),
             "group": "entidad",
             "value": int(s["importe"]) or 1,
             "color": color,
