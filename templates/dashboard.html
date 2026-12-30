@@ -67,6 +67,17 @@ tr:hover td{background:#1e2235}
 .view-tab.active{background:#3b82f6;color:#fff;border-color:#3b82f6}
 footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:16px;color:#4a5568;font-size:0.75rem;border-top:1px solid #1a1d2e;margin-top:24px;text-align:left}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}footer{justify-content:center;text-align:center}}
+/* Celular: nada más ancho que la pantalla */
+@media(max-width:700px){
+  .nav-links{flex-wrap:wrap}
+  header{padding:14px 16px}
+  main{padding-left:14px;padding-right:14px}
+  header>div{flex-wrap:wrap;max-width:100%}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .card{min-width:0;overflow-x:auto}
+  .tabs,.view-tabs{flex-wrap:wrap}
+  .filters input,.filters select{max-width:100%}
+}
 </style>
 </head>
 <body>
