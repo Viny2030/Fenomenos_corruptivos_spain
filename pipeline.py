@@ -359,11 +359,13 @@ def paso_informe(analisis_path: Path, archivos_raw: dict) -> Path:
 |---------|-------|-----------|-----|---------|
 """
     ESLABON_NOMBRE = {
-        3: "OOII sin desglose (R1)",
-        4: "Destino geográfico opaco",
-        5: "Sub-contratación sin OCDS (R2)",
-        6: "Sin justificante público (R3)",
-        7: "Trazabilidad completa",
+        1: "Presupuesto",
+        2: "Transferencia",
+        3: "OOII/BDNS",
+        4: "Destino",
+        5: "Contratos",
+        6: "Justificantes",
+        7: "Beneficiario",
     }
     for e, datos in sorted(dist_eslabon.items()):
         nombre = ESLABON_NOMBRE.get(e, f"Eslabón {e}")
