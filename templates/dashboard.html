@@ -110,7 +110,7 @@ footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
     <input id="busq-entidad" placeholder="Buscar..." oninput="filtrarEntidades()">
     <select id="filtro-nivel" onchange="filtrarEntidades()">
       <option value="">Todos los niveles</option>
-      <option>Crítico</option><option>Alto</option><option>Medio</option><option>Bajo</option>
+      <option value="Crítico">Crítico</option><option value="Alto">Alto</option><option value="Medio">Medio</option><option value="Bajo">Bajo</option>
     </select>
   </div>
   <table id="tabla-entidades">
@@ -122,7 +122,7 @@ footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
   <h3>📋 Fondos analizados</h3>
   <div class="filters">
     <input id="busq-fondo" placeholder="Buscar fondo o entidad..." oninput="filtrarFondos()">
-    <select id="filtro-clasif" onchange="filtrarFondos()"><option value="">Todas las clasificaciones</option><option>ROJO</option><option>NARANJA</option><option>AMARILLO</option><option>VERDE</option></select>
+    <select id="filtro-clasif" onchange="filtrarFondos()"><option value="">Todas las clasificaciones</option><option value="ROJO">ROJO</option><option value="NARANJA">NARANJA</option><option value="AMARILLO">AMARILLO</option><option value="VERDE">VERDE</option></select>
     <select id="filtro-eslabon" onchange="filtrarFondos()"><option value="">Todos los eslabones</option><option value="3">E3</option><option value="4">E4</option><option value="5">E5</option><option value="6">E6</option><option value="7">E7</option></select>
     <select id="filtro-año" onchange="filtrarFondos()"><option value="">Todos los años</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option></select>
   </div>
@@ -229,6 +229,7 @@ async function cargarGrafo(){
 }
 cargar();
 </script>
+<script src="/static/i18n.js"></script>
 </body>
 </html>
 

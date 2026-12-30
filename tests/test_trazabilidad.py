@@ -161,3 +161,9 @@ def test_resumen_global_keys(df_test):
         6: "Justificantes y evaluaciones públicas",
         7: "Beneficiario final identificado",
     }
+
+def test_pesos_publicados(df_test):
+    """SOG 35 % + RES 30 % + VIA 20 % + ICR 15 %."""
+    s = calcular_scores_completos(df_test)
+    esperado = s["sog_medio"] * 0.35 + s["res_medio"] * 0.30 + s["via_medio"] * 0.20 + s["icr"] * 0.15
+    assert ((s["score_riesgo"] - esperado).abs() <= 0.051).all()
