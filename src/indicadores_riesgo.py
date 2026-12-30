@@ -157,9 +157,9 @@ def calcular_scores_completos(df: pd.DataFrame) -> pd.DataFrame:
     else:
         agg["icr"] = 50
 
-    # Score final: 85% métricas propias + 15% ICR
+    # Score final: SOG 35% + RES 30% + VIA 20% (score_medio) + ICR 15%
     agg["score_riesgo"] = (
-        agg["score_medio"] * 0.85 +
+        agg["score_medio"] +
         agg["icr"].fillna(50) * 0.15
     ).round(1)
 

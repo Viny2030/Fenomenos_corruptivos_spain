@@ -36,7 +36,7 @@ Tres rupturas estructurales explican la caída:
 
 | ID | Nombre | Fórmula | Alerta |
 |----|--------|---------|--------|
-| ICR | Índice de Concentración de Receptores | HHI normalizado por entidad | > 0.25 |
+| ICR | Índice de Concentración de Receptores | HHI normalizado de toda la cartera (igual para todas las entidades) | > 0.25 |
 | SOG | Score de Opacidad Geográfica | % fondos a destino NE | > 30% |
 | RES | Ratio Entidad-Sector | cuota de entidad en sector | > 60% |
 | VIA | Variación Interanual Anómala | cambio % interanual | > 200% |
