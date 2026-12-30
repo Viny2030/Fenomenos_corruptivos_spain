@@ -514,13 +514,13 @@ def grafo(top: int = Query(30, ge=5, le=200, description="Cantidad de entidades 
 
     CLASIF_COLOR = {"ROJO": "#f87171", "NARANJA": "#fb923c", "AMARILLO": "#fbbf24", "VERDE": "#34d399"}
     ESLABON_LABEL = {
-        1: "E1 · PGE",
-        2: "E2 · AECID sede",
-        3: "E3 · Canal (ONGD/OOII)",
-        4: "E4 · OTC país",
-        5: "E5 · Sub-ejecutor",
-        6: "E6 · Actividad",
-        7: "E7 · Beneficiario final",
+        1: "E1 · Presupuesto",
+        2: "E2 · Transferencia",
+        3: "E3 · OOII/BDNS",
+        4: "E4 · Destino",
+        5: "E5 · Contratos",
+        6: "E6 · Justificantes",
+        7: "E7 · Beneficiario",
     }
 
     nodes = [{
