@@ -226,6 +226,53 @@ function switchView(view,el){
   document.getElementById('view-grafos').style.display = view==='grafos' ? '' : 'none';
   if(view==='grafos' && !_grafoCargado){ _grafoCargado=true; cargarGrafo(); }
 }
+// Separa los nombres para que ninguno tape a otro; si no entran, el recuadro crece.
+function acomodarRotulos(red, cont) {
+  const datos = red.body.data.nodes, pos = red.getPositions();
+  const lapiz = document.createElement('canvas').getContext('2d');
+  const cajas = datos.get().map(n => {
+    // Tamaño real del nodo (vis lo escala según el importe); en los recuadros el texto va adentro.
+    // getBoundingBox incluye el rótulo: para el punto se usa la medida de la figura.
+    const f = red.body.nodes[n.id].shape, punto = f.width, p = {id: n.id, x: pos[n.id].x, y: pos[n.id].y};
+    if (n.shape === 'box') return {...p, baja: 0, w: punto + 6, h: f.height + 6};
+    const px = (n.font && n.font.size) || 11, lineas = String(n.label).split('\n');
+    lapiz.font = `${px}px arial`;
+    const texto = lineas.length * (px + 2);
+    return {...p, baja: texto / 2, w: Math.max(punto, ...lineas.map(l => lapiz.measureText(l).width)) + 6, h: punto + texto + 4};
+  });
+  const ancho = cont.clientWidth;
+  const area = cajas.reduce((s, c) => s + c.w * c.h, 0);
+  const alto = Math.round(Math.min(Math.max(560, area * 2.1 / ancho), 3200));
+  cont.style.height = alto + 'px';
+  red.setSize('100%', alto + 'px');
+  for (const [eje, lado, m] of [['x', ancho, 'w'], ['y', alto, 'h']]) {
+    const min = Math.min(...cajas.map(c => c[eje])), max = Math.max(...cajas.map(c => c[eje]));
+    const margen = Math.max(...cajas.map(c => c[m])) / 2 + 4;
+    cajas.forEach(c => { c[eje] = margen + (c[eje] - min) / ((max - min) || 1) * (lado - 2 * margen) - lado / 2; });
+  }
+  cajas.forEach(c => { c.y += c.baja; });
+  const dentro = (v, lado, t) => Math.max(t / 2 - lado / 2, Math.min(lado / 2 - t / 2, v));
+  for (let vuelta = 0; vuelta < 800; vuelta++) {
+    let choques = 0;
+    for (let i = 0; i < cajas.length; i++) for (let j = i + 1; j < cajas.length; j++) {
+      const a = cajas[i], b = cajas[j];
+      const sx = (a.w + b.w) / 2 - Math.abs(a.x - b.x), sy = (a.h + b.h) / 2 - Math.abs(a.y - b.y);
+      if (sx <= 0 || sy <= 0) continue;
+      choques++;
+      if (sx / (a.w + b.w) < sy / (a.h + b.h)) { const d = (a.x < b.x ? -1 : 1) * (sx / 2 + .5); a.x += d; b.x -= d; }
+      else { const d = (a.y < b.y ? -1 : 1) * (sy / 2 + .5); a.y += d; b.y -= d; }
+    }
+    cajas.forEach(c => { c.x = dentro(c.x, ancho, c.w); c.y = dentro(c.y, alto, c.h); });
+    if (!choques) break;
+  }
+  cajas.forEach(c => red.moveNode(c.id, c.x, c.y - c.baja));
+  red.moveTo({position: {x: 0, y: 0}, scale: 1});
+  // Más alto que la pantalla: el dedo y la rueda tienen que seguir moviendo la página.
+  if (alto > window.innerHeight * .8) {
+    red.setOptions({interaction: {dragView: false, zoomView: false}});
+    cont.querySelectorAll('canvas, .vis-network').forEach(e => { e.style.touchAction = 'pan-y'; });
+  }
+}
 async function cargarGrafo(){
   const top=document.getElementById('grafo-top').value||30;
   const res=await fetch(`/api/grafo?top=${top}`).then(r=>r.json());
@@ -235,7 +282,10 @@ async function cargarGrafo(){
   const container=document.getElementById('grafo-container');
   const options={nodes:{scaling:{min:8,max:40}},edges:{scaling:{min:1,max:12},smooth:{type:'continuous'}},physics:{stabilization:true,barnesHut:{gravitationalConstant:-3000,springLength:120}},interaction:{hover:true,tooltipDelay:120}};
   if(_network)_network.destroy();
+  container.style.height='560px';
   _network=new vis.Network(container,{nodes:nodesData,edges:edgesData},options);
+  const red=_network;
+  red.once('stabilizationIterationsDone',()=>{red.setOptions({physics:false});acomodarRotulos(red,container);});
   document.getElementById('grafo-info').textContent=`${res.nodes.length} nodos · ${res.edges.length} conexiones · ${res.total_entidades||0} entidades totales en el sistema`;
 }
 cargar();
